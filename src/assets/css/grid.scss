@@ -1,0 +1,88 @@
+ion-grid {
+  --ion-grid-columns: 8;
+  padding-bottom: 2rem;
+}
+ion-col {
+  --ion-grid-columns: 8;
+  --ion-grid-column-padding: 1rem;
+  --ion-grid-column-padding-xs: 0rem;
+}
+
+// @media only screen and (max-width: 567px) {
+//   ion-col {
+//     padding-bottom: 1.25rem;
+//   }
+//   ion-grid.table ion-col {
+//     padding-bottom: 0rem;
+//   }
+// }
+// @media only screen and (min-width: 768px) {
+//   ion-grid ion-row ion-col:first-child {
+//     padding-left: 0rem !important;
+//   }
+
+//   ion-grid ion-row ion-col {
+//     padding: 0 1.5rem 2.5rem 0 !important;
+//   }
+//   ion-grid ion-row ion-col:last-child {
+//     padding: 0 0rem 2.5rem 0 !important;
+//   }
+//   ion-grid.table ion-row ion-col:first-child,
+//   ion-grid.table ion-row ion-col:last-child,
+//   ion-grid.table ion-row ion-col {
+//     padding: 0.5rem 0rem !important;
+//   }
+// }
+
+// @media only screen and (min-width: 768px) and (max-width: 1024px) {
+//   ion-grid ion-row ion-col:nth-child(3) {
+//     padding-left: 0rem !important;
+//   }
+//   ion-grid.table ion-row ion-col:first-child,
+//   ion-grid.table ion-row ion-col:last-child,
+//   ion-grid.table ion-row ion-col {
+//     padding: 0.5rem 0rem !important;
+//   }
+// }
+
+@media only screen and (max-width: 995rem) {
+  .position-one {
+    order: 1;
+  }
+  .lg {
+    order: 3;
+  }
+  .position-two {
+    order: 2;
+  }
+}
+@media only screen and (max-width: 1200rem) {
+  .lg {
+    order: 2;
+  }
+  .position-two {
+    order: 3;
+  }
+}
+
+ion-grid.manager {
+  @media only screen and (max-width: 1680px) {
+    .position-one {
+      order: 1;
+    }
+    .lg {
+      order: 3;
+    }
+    .position-two {
+      order: 2;
+    }
+  }
+  @media only screen and (max-width: 1200rem) {
+    .lg {
+      order: 2;
+    }
+    .position-two {
+      order: 3;
+    }
+  }
+}

@@ -1,0 +1,170 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TenantDetailPage.vue > matches snapshot 1`] = `
+"<ion-page data-v-1e8b3d60="" id="main-content">
+  <ion-content data-v-1e8b3d60="">
+    <div data-v-1e8b3d60="" id="page-content">
+      <ion-breadcrumbs data-v-1e8b3d60="">
+        <ion-breadcrumb data-v-1e8b3d60="" class="breadcrumbColor">Tenants <ion-icon data-v-1e8b3d60="" slot="separator"></ion-icon>
+        </ion-breadcrumb>
+        <ion-breadcrumb data-v-1e8b3d60="">Mock Tenant</ion-breadcrumb>
+      </ion-breadcrumbs>
+      <div data-v-1e8b3d60="" class="breadcrumb-container">
+        <p data-v-1e8b3d60="" class="subtitle">Manage tenant access</p><!-- View Assigned Users Button -->
+        <ion-button data-v-1e8b3d60="" class="view-users-button">View Assigned Users</ion-button>
+      </div>
+    </div>
+    <div data-v-1e8b3d60="">
+      <ion-grid data-v-1e8b3d60="">
+        <ion-row data-v-1e8b3d60="" class="ion-align-items-start">
+          <ion-col data-v-1e8b3d60="" size-md="3">
+            <ion-card data-v-69454fda="" data-v-1e8b3d60="" class="">
+              <ion-card-header data-v-69454fda="" class="">
+                <div data-v-69454fda="" class="header-content">
+                  <div data-v-69454fda="">
+                    <h4 data-v-69454fda="">details</h4>
+                    <p data-v-69454fda="" class="ion-padding-bottom ion-text-sm subtitle">detailsUneditable</p>
+                  </div>
+                  <ion-icon data-v-69454fda=""></ion-icon>
+                </div>
+              </ion-card-header>
+              <ion-card-content data-v-69454fda="" class="">
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">tenantId</h3>
+                    <p data-v-69454fda="">1</p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">tenantName</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">displayName:</h3>
+                    <p data-v-69454fda="">Mock Tenant</p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">emailSenderAddress</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">subDomain</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">subDomain:</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">cognitoUserPoolReadOnly:</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+                <ion-item data-v-69454fda="" class="">
+                  <ion-label data-v-69454fda="" class="">
+                    <h3 data-v-69454fda="">logo:</h3>
+                    <p data-v-69454fda=""></p>
+                  </ion-label>
+                </ion-item>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col data-v-1e8b3d60="" size-md="5" style="height: auto;">
+            <ion-card data-v-1e8b3d60="" class="application-card">
+              <ion-card-header data-v-1e8b3d60="">
+                <h4 data-v-1e8b3d60="">Applications</h4>
+                <p data-v-1e8b3d60="" class="ion-padding-bottom ion-text-sm subtitle">Select Application for this organization.</p>
+              </ion-card-header>
+              <ion-card-content data-v-1e8b3d60="" class="card-content-scroll">
+                <ion-grid data-v-1e8b3d60="">
+                  <ion-row data-v-1e8b3d60="">
+                    <ion-col data-v-1e8b3d60="" size-md="4" size-lg="4">
+                      <div data-v-ee041c49="" data-v-1e8b3d60="" added="false">
+                        <ion-checkbox data-v-ee041c49="" class="">App One</ion-checkbox><img data-v-ee041c49="" class="icon-img">
+                      </div>
+                    </ion-col>
+                    <ion-col data-v-1e8b3d60="" size-md="4" size-lg="4">
+                      <div data-v-ee041c49="" data-v-1e8b3d60="" added="false">
+                        <ion-checkbox data-v-ee041c49="" class="">App Two</ion-checkbox><img data-v-ee041c49="" class="icon-img">
+                      </div>
+                    </ion-col>
+                    <ion-col data-v-1e8b3d60="" size-md="4" size-lg="4">
+                      <div data-v-ee041c49="" data-v-1e8b3d60="" added="false">
+                        <ion-checkbox data-v-ee041c49="" class="">App Three</ion-checkbox><img data-v-ee041c49="" class="icon-img">
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+        <ion-row data-v-1e8b3d60="">
+          <ion-col data-v-1e8b3d60="">
+            <ion-card data-v-1e8b3d60="">
+              <ion-card-header data-v-1e8b3d60="">
+                <h4 data-v-1e8b3d60="">Virtual Tenants</h4>
+                <p data-v-1e8b3d60="" class="ion-padding-bottom ion-text-sm subtitle">Virtual tenants description</p>
+              </ion-card-header>
+              <ion-card-content data-v-1e8b3d60="">
+                <ion-grid data-v-1e8b3d60="" class="tableGrid">
+                  <ion-row data-v-0b71f7fd="" data-v-1e8b3d60="" class="headerRow">
+                    <ion-col data-v-0b71f7fd="" class="header-column" data-testid="0-column-header">Virtual Tenant <button data-v-0b71f7fd="" class="sort-button" data-testid="0-sort-button">
+                        <ion-icon data-v-0b71f7fd=""></ion-icon>
+                      </button></ion-col>
+                    <ion-col data-v-0b71f7fd="" class="header-column" data-testid="1-column-header">Tenant GUID <button data-v-0b71f7fd="" class="sort-button" data-testid="1-sort-button">
+                        <ion-icon data-v-0b71f7fd=""></ion-icon>
+                      </button></ion-col>
+                    <ion-col data-v-0b71f7fd="" class="header-column" data-testid="2-column-header">
+                      <!--v-if-->
+                    </ion-col>
+                    <ion-col data-v-0b71f7fd="" class="actions-column" data-title="Actions"></ion-col>
+                  </ion-row>
+                  <ion-row data-v-1fe38a00="" data-v-1e8b3d60="" class="ion-align-items-center table-body-row" id="hover-trigger-vt1">
+                    <ion-col data-v-1fe38a00="" class="column-name" data-title="Virtual Tenant"><span data-v-1fe38a00="" class="col-value">Virtual Tenant 1</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-displayName" data-title="Tenant GUID"><span data-v-1fe38a00="" class="col-value">VT1</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-actions actions-column" data-title="">
+                      <ion-button data-v-1fe38a00="" class="">
+                        <ion-icon data-v-1fe38a00=""></ion-icon>
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row data-v-1fe38a00="" data-v-1e8b3d60="" class="ion-align-items-center table-body-row" id="hover-trigger-vt2">
+                    <ion-col data-v-1fe38a00="" class="column-name" data-title="Virtual Tenant"><span data-v-1fe38a00="" class="col-value">Virtual Tenant 2</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-displayName" data-title="Tenant GUID"><span data-v-1fe38a00="" class="col-value">VT2</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-actions actions-column" data-title="">
+                      <ion-button data-v-1fe38a00="" class="">
+                        <ion-icon data-v-1fe38a00=""></ion-icon>
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row data-v-1fe38a00="" data-v-1e8b3d60="" class="ion-align-items-center table-body-row" id="hover-trigger-vt3">
+                    <ion-col data-v-1fe38a00="" class="column-name" data-title="Virtual Tenant"><span data-v-1fe38a00="" class="col-value">Virtual Tenant 3</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-displayName" data-title="Tenant GUID"><span data-v-1fe38a00="" class="col-value">VT3</span></ion-col>
+                    <ion-col data-v-1fe38a00="" class="column-actions actions-column" data-title="">
+                      <ion-button data-v-1fe38a00="" class="">
+                        <ion-icon data-v-1fe38a00=""></ion-icon>
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+  </ion-content>
+</ion-page>"
+`;

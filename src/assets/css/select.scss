@@ -1,0 +1,217 @@
+select,
+.asure-portal-app select {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #ffffff;
+  border-color: var(--ion-color-primary);
+  border-radius: 0.25rem;
+  margin-bottom: 1.25rem;
+  justify-content: space-between;
+  display: flex;
+  font-size: 1rem;
+}
+.asure-portal-app select:focus {
+  outline: none;
+}
+.action-sheet-group.sc-ion-action-sheet-md,
+.action-sheet-group.sc-ion-action-sheet-ios {
+  --background: #ffffff;
+}
+.action-sheet-group-cancel.sc-ion-action-sheet-md {
+  border-top: 1px solid #757575;
+  .action-sheet-button.sc-ion-action-sheet-md {
+    color: var(--ion-color-primary);
+  }
+}
+
+.custom_select {
+  height: 2.5rem;
+  &.full-width {
+    width: 100%;
+  }
+  ::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    color: #757575;
+  }
+  ::-moz-placeholder {
+    /* Firefox 19+ */
+    color: #757575;
+  }
+  :-ms-input-placeholder {
+    /* IE 10+ */
+    color: #757575;
+  }
+  :-moz-placeholder {
+    /* Firefox 18- */
+    color: #757575;
+  }
+  ::placeholder {
+    /* Standard syntax */
+    color: #757575;
+  }
+  * {
+    font-family: Inter, sans-serif;
+  }
+  ion-icon {
+    width: 1.5rem;
+    color: var(--ion-color-primary);
+  }
+  div.select-wrapper.full-width {
+    width: 100%;
+  }
+  div.select {
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #757575;
+    padding: 0rem 0.5rem 0rem 0.75rem;
+    font-weight: 400;
+    color: #333333;
+    cursor: pointer;
+    gap: 0.5rem;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1em;
+    height: 2.5rem;
+    input.selectedValue::placeholder {
+      color: #000;
+    }
+    &.omniSelect {
+      background: #f5f5f5;
+      input {
+        background: #f5f5f5;
+      }
+    }
+    &.full-width {
+      width: 100%;
+    }
+    &.roundedLeftCorners {
+      border-top-left-radius: 0.25rem;
+      border-bottom-left-radius: 0.25rem;
+    }
+    &.roundedRightCorners {
+      border-top-right-radius: 0.25rem;
+      border-bottom-right-radius: 0.25rem;
+    }
+    &.showList {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    &.grey {
+      border-color: #757575;
+    }
+    &.readonly {
+      cursor: not-allowed;
+      pointer-events: none;
+      background-color: var(--color-neutral-300);
+      input {
+        background-color: var(--color-neutral-300);
+      }
+    }
+    input {
+      border: none;
+      padding: 0;
+      width: calc(100% - 2rem);
+    }
+  }
+  ul {
+    box-sizing: content-box;
+    box-shadow: 0 1px 7px 0 rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+    z-index: 2000;
+    position: absolute;
+    width: 100%;
+    top: calc(100% + 3px);
+    left: -1px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 0 0 0.25rem 0.25rem;
+    border: 1px solid #757575;
+  }
+  li {
+    font-family: Inter, sans-serif;
+    border-width: 0 0 1px 0;
+    border-style: solid;
+    border-color: #757575;
+    font-size: 1rem;
+    line-height: 1.25rem;
+    padding: 0.75rem 0.75rem;
+    font-weight: 400;
+    color: var(--black);
+    &:last-child {
+      border-width: 0px;
+      border-style: none;
+      border-color: transparent;
+    }
+  }
+  li:hover,
+  li:focus {
+    background-color: #ebfaff;
+    font-weight: 500;
+  }
+  ion-select {
+    border-color: var(--ion-color-primary);
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.25rem;
+    width: 100%;
+    min-height: 1.5rem;
+    color: #333333;
+    --placeholder-opacity: 1;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+    --highlight-color-focused: transparent;
+    --background: #ffffff;
+    --placeholder-color: #757575;
+  }
+  ion-select::part(container),
+  ion-select::part(placeholder),
+  ion-select::part(text) {
+    flex: 1;
+    --highlight-color: transparent;
+
+    padding: 0.125rem 0.5rem;
+  }
+  ion-select::part(icon) {
+    --color: black;
+    --highlight-color: black;
+
+    padding: 0.5rem;
+  }
+}
+
+.disabled .custom_select ion-select {
+  --background: #ebebeb;
+}
+.disabled .div-select-wrapper .select,
+.disabled .div-select-wrapper .select input {
+  background-color: #ebebeb;
+}
+
+ion-select-option {
+  font-size: 1rem;
+}
+.action-sheet-button.sc-ion-action-sheet-ios,
+.action-sheet-button.sc-ion-action-sheet-md {
+  font-size: 1rem;
+}
+@media only screen and (max-width: 480px) {
+  .custom_select div.select {
+    padding: 0.5rem;
+  }
+}
+.pagination {
+  .custom_select div.select {
+    height: 1.75rem;
+    input {
+      max-height: 1.6rem !important;
+      min-height: 1.6rem !important;
+    }
+  }
+}

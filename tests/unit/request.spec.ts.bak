@@ -1,0 +1,32 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { fetchRequest } from '../../src/graphql/requests'
+import { useAppStore } from '../../src/store/app'
+import { useAuthStore } from '../../src/store/auth'
+
+// Mock stores
+vi.mock('../../src/store/auth', () => ({
+  useAuthStore: vi.fn(() => ({
+    getAccessToken: 'mock-token',
+  })),
+}))
+
+vi.mock('../../src/store/app', () => ({
+  useAppStore: vi.fn(() => ({
+    addError: vi.fn(),
+  })),
+}))
+
+describe('fetchRequest', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.stubEnv('VITE_APP_ASURE_IDENTITY_DOMAIN', 'https://api.identity.dev.asurehcm.com')
+  })
+
+  it('makes a successful request to the GraphQL endpoint', async () => {
+    // Act
+    const result = await fetchRequest('query { test }', { foo: 'bar' })
+
+    // Assert
+    expect(result).toEqual({ data: {} })
+  })
+})

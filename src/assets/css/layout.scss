@@ -1,0 +1,144 @@
+/* global layout styles */
+ion-content {
+  display: flex;
+  flex-direction: row;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+ion-header {
+  --margin-end: 1rem;
+}
+ion-tabs .navigationWrapper {
+  margin-top: -2rem;
+}
+ion-tabs .admin .contentArea {
+  padding: 1rem 0;
+}
+#page-content {
+  padding: 1rem 2rem;
+  width: 100%;
+  @media only screen and (max-width: 600px) {
+    padding: 0 0.75rem;
+  }
+}
+
+.md .native #page-content {
+  padding: 1rem 0;
+}
+
+.main-menu {
+  flex: 1;
+  height: 100%;
+  background-color: var(--ion-toolbar-background, var(--ion-background-color, #fff));
+  color: var(--ion-toolbar-color, var(--ion-text-color, #424242));
+  max-width: 240px;
+}
+.pageHeader {
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 2rem;
+  margin: 0;
+  padding-bottom: 1rem;
+}
+.native ion-content.md .pageHeader {
+  padding: 0 1rem;
+}
+
+.admin {
+  ion-content {
+    --padding-top: 0rem;
+  }
+  #page-content {
+    padding: 0rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    height: 100%;
+  }
+  .contentArea {
+    flex: 3;
+    padding: 1rem 2rem;
+  }
+  @media only screen and (max-width: 800px) {
+    #page-content {
+      display: block;
+      width: 100%;
+      &.multiCompany {
+        padding-top: 4rem;
+      }
+    }
+    .contentArea {
+      width: 100%;
+      padding: 2rem 1.25rem 1rem 1.25rem;
+      flex: 1;
+    }
+    #page-content .main-menu {
+      display: none;
+    }
+  }
+}
+@media only screen and (max-width: 800px) {
+  #main-content nav.navigationWrapper {
+    display: none !important;
+  }
+}
+html.ptl-hybrid {
+  #page-content {
+    display: block;
+    width: 100%;
+  }
+  .contentArea {
+    width: 100%;
+    padding: 4rem 1.25rem 1rem 1.25rem;
+    flex: 1;
+  }
+  #page-content .main-menu {
+    display: none;
+  }
+  #main-content nav.navigationWrapper {
+    display: none !important;
+  }
+  ion-app > ion-router-outlet > .ion-page {
+    top: 8.5rem;
+  }
+}
+
+html.plt-ios.plt-hybrid ion-app > ion-router-outlet .ion-page {
+  top: 4.5rem;
+}
+
+.body-content {
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+.toolbar {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  &.end {
+    justify-content: flex-end;
+  }
+  .filter-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    > * {
+      width: 20rem;
+    }
+  }
+  ion-button {
+    margin: 0;
+  }
+}
