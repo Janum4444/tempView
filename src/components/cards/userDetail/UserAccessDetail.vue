@@ -24,13 +24,6 @@
             >{{ $t('exportData') }}</ion-button
           >
           <ion-button
-            v-if="removeRolesEnabled"
-            @click="manageRoles"
-            color="primary"
-            :disabled="componentLoading"
-            >{{ $t('manageRoles') || 'Manage Roles' }}</ion-button
-          >
-          <ion-button
             @click="manageAccess"
             color="primary"
             :disabled="componentLoading"
@@ -107,25 +100,42 @@
             @selectAll="(value) => selectAllRoles(value)"
           ></TableHeader>
 
-          <ion-row v-for="role in visibleRoles" :key="role.id">
-            <ion-col v-if="removeRolesEnabled" size="0.5">
-              <ion-checkbox
-                v-model="role.selected"
-                :checked="role.selected"
-              ></ion-checkbox>
-            </ion-col>
-            <ion-col size="2">{{ role.displayName }}</ion-col>
-            <ion-col size="1">{{ role.application?.name || 'N/A' }}</ion-col>
-            <ion-col size="2.5">{{
-              role.organization?.displayName ||
-              role.groups?.map((g) => g.displayName || g.name).join(', ') ||
-              'N/A'
-            }}</ion-col>
+          <template v-for="group in groupedVisibleRoles" :key="group.application.id">
+            <div class="group-header">
+              <div class="group-title">
+                <ion-icon :icon="gridOutline" class="group-icon" />
+                <span>{{ group.application.displayName }}</span>
+              </div>
+              <ion-button
+                class="manage-roles-btn"
+                size="small"
+                @click="manageRoles(group.application.id)"
+              >
+                {{ $t('manageRoles') || 'Manage Roles' }}
+              </ion-button>
+            </div>
 
-            <ion-col size="2">{{
-              role.tenant?.displayName || virtualTenantName(role.virtualTenantId) || 'N/A'
-            }}</ion-col>
-          </ion-row>
+            <ion-row v-for="role in group.roles" :key="role.id" class="role-row">
+              <ion-col v-if="removeRolesEnabled" size="0.5" class="compact-col">
+                <ion-checkbox
+                  v-model="role.selected"
+                  :checked="role.selected"
+                ></ion-checkbox>
+              </ion-col>
+              <ion-col size="2" class="compact-col">{{ role.displayName }}</ion-col>
+              <ion-col size="2.5" class="compact-col">{{
+                role.organization?.displayName ||
+                role.groups?.map((g) => g.displayName || g.name).join(', ') ||
+                'N/A'
+              }}</ion-col>
+
+              <ion-col size="2" class="compact-col">{{
+                role.tenant?.displayName ||
+                virtualTenantName(role.virtualTenantId) ||
+                'N/A'
+              }}</ion-col>
+            </ion-row>
+          </template>
         </ion-grid>
       </div>
       <div v-else class="loading-container">
@@ -146,9 +156,11 @@ import {
   IonCheckbox,
   IonSearchbar,
   IonSpinner,
+  IonIcon,
   alertController,
   modalController,
 } from '@ionic/vue'
+import { gridOutline } from 'ionicons/icons'
 import { onMounted, ref, computed, watch } from 'vue'
 import { useUsersStore } from '@/store/users'
 import { expandRoles } from '@/utils/expandRoles'
@@ -174,7 +186,7 @@ const loadingMessage = ref('')
 
 const vendorFlags = useVendorFeatureFlags()
 const removeRolesEnabled = computed(() => {
-  return vendorFlags.isFeatureEnabled(UserFeatureFlags.ShowRemoveRoles) === 'on'
+  return true
 })
 
 const roles = ref([])
@@ -184,13 +196,6 @@ const usersStore = useUsersStore()
 const userCreationStore = useUserCreationStore()
 const columns = [
   { id: '1', displayName: t('role'), field: 'role', size: 2, sortable: true },
-  {
-    id: '2',
-    displayName: t('application'),
-    field: 'application',
-    size: 1,
-    sortable: true,
-  },
   {
     id: '3',
     displayName: t('organizationGroup'),
@@ -219,8 +224,37 @@ const organizations = computed(() => {
 const tenants = computed(() => {
   return roles.value.map((role) => role.tenant).filter((tenant) => tenant !== null)
 })
+const groupedVisibleRoles = computed(() => {
+  const groups: Record<string, any> = {}
+
+  visibleRoles.value.forEach((role) => {
+    const app = role.application || {
+      id: 'no-app',
+      displayName: t('noApplication') || 'No Application',
+    }
+    const appId = app.id || 'no-app'
+
+    if (!groups[appId]) {
+      groups[appId] = {
+        application: {
+          ...app,
+          displayName:
+            app.displayName || app.name || t('noApplication') || 'No Application',
+        },
+        roles: [],
+      }
+    }
+    groups[appId].roles.push(role)
+  })
+
+  return Object.values(groups).sort((a: any, b: any) => {
+    if (a.application.id === 'no-app') return 1
+    if (b.application.id === 'no-app') return -1
+    return a.application.displayName.localeCompare(b.application.displayName)
+  })
+})
+
 const isEnabled = computed(() => {
-  // if any role in roles.value is selected true
   return visibleRoles.value.some((role) => role.selected)
 })
 const selectAllRoles = (value) => {
@@ -511,7 +545,7 @@ const manageAccess = async () => {
   }
 }
 
-const manageRoles = async () => {
+const manageRoles = async (applicationId?: string) => {
   componentLoading.value = true
   loadingMessage.value = t('preparingUserManagement')
 
@@ -521,6 +555,9 @@ const manageRoles = async () => {
     const modal = await modalController.create({
       component: ManageRolesModal,
       cssClass: 'xxlarge',
+      componentProps: {
+        initialApplicationId: applicationId,
+      },
       backdropDismiss: false,
     })
 
@@ -616,7 +653,7 @@ const exportData = async () => {
       Application: role.application?.displayName || 'N/A',
       Tenant: role.tenant?.displayName || 'N/A',
       Organization: role.organization?.displayName || 'N/A',
-      'System Managed Role': t('no')
+      'System Managed Role': t('no'),
     }))
 
     const currentUserRoles = usersStore.currentUser?.roles || []
@@ -637,10 +674,16 @@ const exportData = async () => {
       'Role ID': role.id,
       'Resource ID': role.resourceId || '',
       'Display Name': role.displayName || role.name,
-      Application: role.applications?.length ? role.applications[0].displayName : (role.application?.displayName || 'N/A'),
-      Tenant: role.tenants?.length ? role.tenants[0].displayName : (role.tenant?.displayName || 'N/A'),
-      Organization: role.organizations?.length ? role.organizations[0].displayName : (role.organization?.displayName || 'N/A'),
-      'System Managed Role': t('yes')
+      Application: role.applications?.length
+        ? role.applications[0].displayName
+        : role.application?.displayName || 'N/A',
+      Tenant: role.tenants?.length
+        ? role.tenants[0].displayName
+        : role.tenant?.displayName || 'N/A',
+      Organization: role.organizations?.length
+        ? role.organizations[0].displayName
+        : role.organization?.displayName || 'N/A',
+      'System Managed Role': t('yes'),
     }))
 
     const data = [...manageableData, ...systemManagedData]
@@ -679,11 +722,13 @@ watch([selectedApplication, selectedOrganization, selectedTenant, searchTerm], (
 ion-row {
   align-items: center;
 }
+
 ion-col {
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
+
 ion-button.link {
   --background: transparent;
   --color: var(--ion-color-primary);
@@ -691,12 +736,14 @@ ion-button.link {
   --border-width: 1px;
   --border-style: solid;
 }
+
 .button-area {
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
   gap: 1.25rem;
 }
+
 .filter-area {
   width: 100%;
   display: flex;
@@ -706,18 +753,22 @@ ion-button.link {
   align-items: center;
   margin-bottom: 1.25rem;
 }
+
 custom-select {
   width: 20rem;
 }
+
 .search-row {
   width: 20rem;
 }
+
 ion-card-title {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
 }
+
 p.subtitle {
   font-size: 1rem;
   font-weight: 400;
@@ -745,7 +796,80 @@ ion-spinner {
   height: 2rem;
   color: var(--ion-color-primary);
 }
+
 ion-card-title:only-child {
   margin-bottom: 0;
+}
+
+.tableGrid {
+  padding: 0;
+}
+
+:deep(.headerRow) {
+  background: #ebf1f5;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.group-header {
+  background: #f4f8fb;
+  border: 1px solid #006c93;
+  border-radius: 6px;
+  margin: 1rem 0 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  flex-wrap: nowrap;
+}
+
+.group-title {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: #006c93;
+  font-size: 1rem;
+}
+
+.manage-roles-btn {
+  --background: #006c93;
+  --color: white;
+  --border-radius: 4px;
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  font-weight: 500;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.group-icon {
+  font-size: 1.15rem;
+}
+
+.role-row {
+  border: 1px solid #e0e6ed;
+  border-radius: 6px;
+  margin: 0.4rem 0;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+
+.role-row:hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.compact-col {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.95rem;
+}
+
+ion-checkbox {
+  --size: 1.15rem;
 }
 </style>
